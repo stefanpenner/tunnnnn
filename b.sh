@@ -30,9 +30,9 @@ echo "Building $EXAMPLE_NAME..."
 go build -o "$TMP_BINARY" "$EXAMPLE_PATH"
 
 # Examples that require sudo (for TUN interfaces, etc.)
-SUDO_EXAMPLES="ping-echo"
+SUDO_EXAMPLES="ping-echo udp-echo"
 
-if echo "$SUDO_EXAMPLES" | grep -q "^$EXAMPLE_NAME$"; then
+if echo "$SUDO_EXAMPLES" | grep -qw "$EXAMPLE_NAME"; then
     echo "Running $EXAMPLE_NAME (requires sudo for TUN interface)..."
     exec sudo "$TMP_BINARY"
 else

@@ -74,15 +74,6 @@ func handlePacket(ifce *water.Interface, pkt []byte) error {
 
 	fmt.Printf("Reading packet... from %s to %s\n", ipHeader.Src, ipHeader.Dst)
 
-	if ipHeader.Protocol != 1 {
-		// For non-ICMP packets, ignore self-loops to prevent routing issues
-		if ipHeader.Src.Equal(ipHeader.Dst) {
-			log.Printf("Warning: non-ICMP packet from %s to itself (possible loop), ignoring\n", ipHeader.Src)
-			return nil
-		}
-		return nil // Not ICMP, ignore
-	}
-
 	icmpPayload := pkt[ipHeader.Len:]
 	icmpMsg, err := icmp.ParseMessage(1, icmpPayload)
 	if err != nil {

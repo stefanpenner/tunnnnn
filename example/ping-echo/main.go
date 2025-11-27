@@ -27,6 +27,7 @@ func main() {
 	defer ifce.Close()
 
 	// Configure the TUN interface with IP addresses using host networking commands
+	// Note: macOS ifconfig requires a peer IP for TUN interfaces, even if not used
 	if err := host.ConfigureInterface(ifce.Name(), "10.0.0.1", "10.0.0.2", "255.255.255.0"); err != nil {
 		log.Fatalf("Failed to configure interface: %v", err)
 	}
@@ -129,4 +130,3 @@ func handlePacket(ifce *water.Interface, pkt []byte) error {
 
 	return nil
 }
-

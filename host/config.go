@@ -8,14 +8,17 @@ import (
 	"github.com/cockroachdb/errors"
 )
 
-// ConfigureInterface configures a network interface with the specified IP addresses.
+// ConfigureInterface configures a network interface with the specified IP address.
 // It retries with exponential backoff if the interface is not immediately available.
 // This uses the host's ifconfig command to configure the interface.
+//
+// On macOS, TUN interfaces require a peer IP address even if not used. The peer IP
+// is required by ifconfig's syntax for point-to-point interfaces.
 //
 // Parameters:
 //   - ifName: The name of the network interface to configure (e.g., "tun0").
 //   - localIP: The local IP address to assign to this interface (e.g., "10.0.0.1").
-//   - peerIP: The peer/remote IP address for the tunnel endpoint (e.g., "10.0.0.2").
+//   - peerIP: The peer IP address (required by macOS ifconfig, but may not be used).
 //   - netmask: The network mask for the interface (e.g., "255.255.255.0").
 func ConfigureInterface(ifName, localIP, peerIP, netmask string) error {
 	maxRetries := 10

@@ -29,6 +29,14 @@ trap "rm -f $TMP_BINARY" EXIT
 echo "Building $EXAMPLE_NAME..."
 go build -o "$TMP_BINARY" "$EXAMPLE_PATH"
 
-echo "Running $EXAMPLE_NAME (requires sudo for TUN interface)..."
-exec sudo "$TMP_BINARY"
+# Examples that require sudo (for TUN interfaces, etc.)
+SUDO_EXAMPLES="ping-echo"
+
+if echo "$SUDO_EXAMPLES" | grep -q "^$EXAMPLE_NAME$"; then
+    echo "Running $EXAMPLE_NAME (requires sudo for TUN interface)..."
+    exec sudo "$TMP_BINARY"
+else
+    echo "Running $EXAMPLE_NAME..."
+    exec "$TMP_BINARY"
+fi
 
